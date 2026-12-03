@@ -1076,7 +1076,7 @@ let hint = await I.grabAttributeFrom('#tooltip', 'title');
 
 **Returns**
 
-- `Promise<string>` - attribute value
+- `Promise<(string|null)>` - attribute value, or `null` if the element has no such attribute
 
 ### `I.grabAttributeFromAll()`
 
@@ -2377,7 +2377,7 @@ I.seeAttributesOnElements('//form', { method: "post"});
 **Parameters**
 
 - `locator` `CodeceptJS.LocatorOrString` - located by CSS|XPath|strict locator.
-- `attributes` `object` - attributes and their values to check.
+- `attributes` `Object<string, *>` - attributes and their values to check.
 
 **Returns**
 
@@ -2474,7 +2474,7 @@ I.seeCssPropertiesOnElements('h3', { 'font-weight': "bold"});
 **Parameters**
 
 - `locator` `CodeceptJS.LocatorOrString` - located by CSS|XPath|strict locator.
-- `cssProperties` `object` - object with CSS properties and their values to check.
+- `cssProperties` `Object<string, *>` - object with CSS properties and their values to check.
 
 **Returns**
 
@@ -2975,7 +2975,7 @@ I.selectOption('Which OS do you use?', ['Android', 'iOS']);
 **Parameters**
 
 - `select` `LocatorOrString` - field located by label|name|CSS|XPath|strict locator.
-- `option` `string|Array<*>` - visible text or value of option.
+- `option` `string|Array<string>` - visible text or value of option.
 - `[context=null]` `?CodeceptJS.LocatorOrString` - (optional, `null` by default) element located by CSS | XPath | strict locator.
 
 **Returns**
@@ -3452,6 +3452,25 @@ I.waitForFunction((count) => window.requests == count, [3], 5) // pass args and 
 **Returns**
 
 - `CodeceptJS.StepPromise` - automatically synchronized promise through #recorder
+
+Helper-Specific Differences
+
+**Playwright**
+
+Waits for a function to return true (waits for 1 sec by default).
+Running in browser context.
+
+```js
+I.waitForFunction(fn[, [args[, timeout]])
+```
+
+Unlike in the other helpers, the function receives the arguments as one array:
+
+```js
+I.waitForFunction(() => window.requests == 0);
+I.waitForFunction(() => window.requests == 0, 5); // waits for 5 sec
+I.waitForFunction(([count]) => window.requests == count, [3], 5) // pass args and wait for 5 sec
+```
 
 ### `I.waitForInvisible()`
 
