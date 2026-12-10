@@ -132,7 +132,6 @@ I.dontSee('#add-to-cart-btn');
 **Parameters**
 
 - `locator` `CodeceptJS.LocatorOrString` - field located by label|name|CSS|XPath|strict locator.
-- `[options]` `any` - Playwright only: [Additional options](https://playwright.dev/docs/api/class-locator#locator-blur) for available options object as 2nd argument.
 
 **Returns**
 
@@ -169,7 +168,7 @@ Helper-Specific Differences
 
 **Playwright**
 
-[Additional options][14] for check available as 3rd argument.
+[Additional options][13] for check available as 3rd argument.
 
 Examples:
 
@@ -876,6 +875,13 @@ or you can pass in array or object.
 I.executeScript(([x, y]) => x + y, [x, y]);
 ```
 
+A `WebElement` or a Playwright `Locator` as argument passes its element to the function:
+
+```js
+const title = await I.grabWebElement('h1');
+const tagName = await I.executeScript(el => el.tagName, title);
+```
+
 If a function returns a Promise it will wait for its resolution.
 
 **WebDriver**
@@ -958,7 +964,6 @@ I.see('#add-to-cart-bnt');
 **Parameters**
 
 - `locator` `CodeceptJS.LocatorOrString` - field located by label|name|CSS|XPath|strict locator.
-- `[options]` `any` - Playwright only: [Additional options](https://playwright.dev/docs/api/class-locator#locator-focus) for available options object as 2nd argument.
 
 **Returns**
 
@@ -1378,7 +1383,7 @@ const width = await I.grabElementBoundingRect('h3', 'width');
 
 **Returns**
 
-- `Promise<DOMRect>|Promise<number>` - Element bounding rectangle
+- `Promise<BoundingRect>|Promise<number>` - Element bounding rectangle
 
 ### `I.grabFromClipboard()`
 
@@ -1946,7 +1951,7 @@ Some of the supported key names are:
 
 Presses a key in the browser (on a focused element).
 
-*Hint:* For populating text field or textarea, it is recommended to use [`fillField`][32].
+*Hint:* For populating text field or textarea, it is recommended to use [`fillField`][30].
 
 ```js
 I.pressKey('Backspace');
@@ -2005,11 +2010,11 @@ Some of the supported key names are:
 
 **Puppeteer**
 
-*Note:* Shortcuts like `'Meta'` + `'A'` do not work on macOS ([puppeteer/puppeteer#1313][22]).
+*Note:* Shortcuts like `'Meta'` + `'A'` do not work on macOS ([puppeteer/puppeteer#1313][20]).
 
 Presses a key in the browser (on a focused element).
 
-*Hint:* For populating text field or textarea, it is recommended to use [`fillField`][23].
+*Hint:* For populating text field or textarea, it is recommended to use [`fillField`][21].
 
 ```js
 I.pressKey('Backspace');
@@ -2377,7 +2382,6 @@ I.seeAttributesOnElements('//form', { method: "post"});
 **Parameters**
 
 - `locator` `CodeceptJS.LocatorOrString` - located by CSS|XPath|strict locator.
-- `attributes` `Object<string, *>` - attributes and their values to check.
 
 **Returns**
 
@@ -2474,7 +2478,7 @@ I.seeCssPropertiesOnElements('h3', { 'font-weight': "bold"});
 **Parameters**
 
 - `locator` `CodeceptJS.LocatorOrString` - located by CSS|XPath|strict locator.
-- `cssProperties` `Object<string, *>` - object with CSS properties and their values to check.
+- `cssProperties` `Object<string, (string|number)>` - object with CSS properties and their values to check.
 
 **Returns**
 
@@ -2975,7 +2979,7 @@ I.selectOption('Which OS do you use?', ['Android', 'iOS']);
 **Parameters**
 
 - `select` `LocatorOrString` - field located by label|name|CSS|XPath|strict locator.
-- `option` `string|Array<string>` - visible text or value of option.
+- `option` `string|ReadonlyArray<string>` - visible text or value of option.
 - `[context=null]` `?CodeceptJS.LocatorOrString` - (optional, `null` by default) element located by CSS | XPath | strict locator.
 
 **Returns**
@@ -3015,7 +3019,7 @@ Helper-Specific Differences
 
 **WebDriver**
 
-Uses Selenium's JSON [cookie format][36].
+Uses Selenium's JSON [cookie format][34].
 
 ### `I.startRecordingTraffic()`
 

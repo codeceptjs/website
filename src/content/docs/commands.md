@@ -227,7 +227,7 @@ For this command configuration is required:
 Use Cases:
 
 * `minSuccess: 1, maxReruns: 5` - run all tests no more than 5 times, until first successful run.
-* `minSuccess: 3, maxReruns: 5` - run all tests no more than 5 times, until reaching 3 successfull runs.
+* `minSuccess: 3, maxReruns: 5` - run all tests no more than 5 times, until reaching 3 successful runs.
 * `minSuccess: 10, maxReruns: 10` - run all tests exactly 10 times, to check their stability.
 
 
@@ -303,6 +303,29 @@ npx codeceptjs init:agent claude
 ```
 
 Omit the agent to pick it from a list. See [Agentic Testing](/agents).
+
+## Skills
+
+Lists the official CodeceptJS skills for AI agents from [codeceptjs/skills](https://github.com/codeceptjs/skills):
+
+```sh
+npx codeceptjs skills
+```
+
+Show a single skill by name:
+
+```sh
+npx codeceptjs skills writing-codeceptjs-tests
+```
+
+Install skills into the current project, or for all projects with `--global`:
+
+```sh
+npx codeceptjs skills install
+npx codeceptjs skills install --global
+```
+
+Install one skill with `npx codeceptjs skills install <name>`. Pass `--agent claude-code` (or `codex`, `cursor`, ...) to pick agents and `--yes` to skip prompts.
 
 ## Migrate
 

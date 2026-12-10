@@ -147,7 +147,6 @@ I.dontSee('#add-to-cart-btn');
 
 **Parameters**
 *   `locator` **([string][5] | [object][6])** field located by label|name|CSS|XPath|strict locator.
-*   `options` **any?** Playwright only: [Additional options][8] for available options object as 2nd argument.
 
 Returns **CodeceptJS.ElementStepPromise** automatically synchronized promise through #recorder
 
@@ -188,7 +187,7 @@ I.checkIfAppIsInstalled("com.example.android.apis");
 **Parameters**
 *   `bundleId` **[string][5]** String  ID of bundled app
 
-Returns **[Promise][9]<[boolean][10]>** Appium: support only Android
+Returns **[Promise][8]<[boolean][9]>** Appium: support only Android
 
 **Detox**
 
@@ -325,7 +324,7 @@ I.click({css: 'nav a.login'});
 I.click({role: 'button', name: 'Submit'});
 ```
 
-> ℹ️ ARIA role locators (`{role, name}`) match elements the way assistive technology does and survive markup refactors. See [Locators][11].
+> ℹ️ ARIA role locators (`{role, name}`) match elements the way assistive technology does and survive markup refactors. See [Locators][10].
 
 **Parameters**
 *   `locator` **([string][5] | [object][6])** (optional, `'//body'` by default) clickable link or button located by text, or any element located by CSS|XPath|strict locator. 
@@ -402,11 +401,11 @@ I.clickXY('#someElement', 50, 30);
 ```
 
 **Parameters**
-*   `locator` **([string][5] | [object][6] | [number][12])** Element to click on or X coordinate if no element.
-*   `x` **[number][12]?** X coordinate relative to element's top-left, or Y coordinate if locator is a number.
-*   `y` **[number][12]?** Y coordinate relative to element's top-left.
+*   `locator` **([string][5] | [object][6] | [number][11])** Element to click on or X coordinate if no element.
+*   `x` **[number][11]?** X coordinate relative to element's top-left, or Y coordinate if locator is a number.
+*   `y` **[number][11]?** Y coordinate relative to element's top-left.
 
-Returns **[Promise][9]<void>**&#x20;
+Returns **[Promise][8]<void>**&#x20;
 
 **Detox**
 
@@ -427,7 +426,7 @@ Close the given application.
 I.closeApp();
 ```
 
-Returns **[Promise][9]<void>** Appium: support both Android and iOS
+Returns **[Promise][8]<void>** Appium: support both Android and iOS
 
 **Detox**
 
@@ -463,7 +462,7 @@ _Not available in this helper._
 
 **Appium**
 
-Set [WebDriver timeouts][13] in realtime.
+Set [WebDriver timeouts][12] in realtime.
 
 Timeouts are expected to be passed as object:
 
@@ -674,7 +673,7 @@ I.dontSeeFileDownloaded('*.pdf');
 ```
 
 **Parameters**
-*   `fileName` **([string][5] | [RegExp][14])?** file name, glob pattern or regular expression. Matches any file when omitted.
+*   `fileName` **([string][5] | [RegExp][13])?** file name, glob pattern or regular expression. Matches any file when omitted.
 
 Returns **void** automatically synchronized promise through #recorder
 
@@ -813,7 +812,7 @@ I.dragSlider('#slider', -70);
 
 **Parameters**
 *   `locator` **([string][5] | [object][6])** located by label|name|CSS|XPath|strict locator.
-*   `offsetX` **[number][12]** position to drag. 
+*   `offsetX` **[number][11]** position to drag. 
 
 Returns **CodeceptJS.ElementStepPromise** automatically synchronized promise through #recorder
 
@@ -850,7 +849,7 @@ I.fillField({role: 'textbox', name: 'Email'}, 'hello@world.com');
 I.fillField('Name', 'John', '#section2');
 ```
 
-> ℹ️ ARIA role locators (`{role, name}`) match fields by their accessible name and survive markup refactors. See [Locators][11].
+> ℹ️ ARIA role locators (`{role, name}`) match fields by their accessible name and survive markup refactors. See [Locators][10].
 
 **Parameters**
 *   `field` **([string][5] | [object][6])** located by label|name|CSS|XPath|strict locator.
@@ -895,7 +894,6 @@ I.see('#add-to-cart-bnt');
 
 **Parameters**
 *   `locator` **([string][5] | [object][6])** field located by label|name|CSS|XPath|strict locator.
-*   `options` **any?** Playwright only: [Additional options][15] for available options object as 2nd argument.
 
 Returns **CodeceptJS.ElementStepPromise** automatically synchronized promise through #recorder
 
@@ -1013,7 +1011,7 @@ Get list of all available contexts
 
     let contexts = await I.grabAllContexts();
 
-Returns **[Promise][9]<[Array][16]<[string][5]>>** Appium: support Android and iOS
+Returns **[Promise][8]<[Array][14]<[string][5]>>** Appium: support Android and iOS
 
 **Detox**
 
@@ -1035,7 +1033,7 @@ Useful for referencing a specific handle when calling `I.switchToWindow(handle)`
 const windows = await I.grabAllWindowHandles();
 ```
 
-Returns **[Promise][9]<[Array][16]<[string][5]>>**&#x20;
+Returns **[Promise][8]<[Array][14]<[string][5]>>**&#x20;
 
 **Detox**
 
@@ -1064,7 +1062,7 @@ let hint = await I.grabAttributeFrom('#tooltip', 'title');
 *   `locator` **([string][5] | [object][6])** element located by CSS|XPath|strict locator.
 *   `attr` **[string][5]** attribute name.
 
-Returns **[Promise][9]<([string][5] | null)>** attribute value, or `null` if the element has no such attribute
+Returns **[Promise][8]<([string][5] | null)>** attribute value, or `null` if the element has no such attribute
 
 **Detox**
 
@@ -1091,7 +1089,7 @@ let hints = await I.grabAttributeFromAll('.tooltip', 'title');
 *   `locator` **([string][5] | [object][6])** element located by CSS|XPath|strict locator.
 *   `attr` **[string][5]** attribute name.
 
-Returns **[Promise][9]<[Array][16]<[string][5]>>** attribute value
+Returns **[Promise][8]<[Array][14]<[string][5]>>** attribute value
 
 **Detox**
 
@@ -1114,7 +1112,7 @@ let logs = await I.grabBrowserLogs();
 console.log(JSON.stringify(logs))
 ```
 
-Returns **[Promise][9]<[Array][16]<any>>** all browser logs
+Returns **[Promise][8]<[Array][14]<any>>** all browser logs
 
 **Detox**
 
@@ -1135,7 +1133,7 @@ Retrieve current context
 let context = await I.grabContext();
 ```
 
-Returns **[Promise][9]<([string][5] | null)>** Appium: support Android and iOS
+Returns **[Promise][8]<([string][5] | null)>** Appium: support Android and iOS
 
 **Detox**
 
@@ -1156,7 +1154,7 @@ Get current device activity.
 let activity = await I.grabCurrentActivity();
 ```
 
-Returns **[Promise][9]<[string][5]>** Appium: support only Android
+Returns **[Promise][8]<[string][5]>** Appium: support only Android
 
 **Detox**
 
@@ -1178,7 +1176,7 @@ Useful for referencing it when calling `I.switchToWindow(handle)`
 const window = await I.grabCurrentWindowHandle();
 ```
 
-Returns **[Promise][9]<[string][5]>**&#x20;
+Returns **[Promise][8]<[string][5]>**&#x20;
 
 **Detox**
 
@@ -1199,7 +1197,7 @@ Returns names of files downloaded during the current test.
 const files = await I.grabDownloadedFileNames();
 ```
 
-Returns **[Promise][9]<[Array][16]<[string][5]>>** file names
+Returns **[Promise][8]<[Array][14]<[string][5]>>** file names
 
 **Detox**
 
@@ -1237,7 +1235,7 @@ const width = await I.grabElementBoundingRect('h3', 'width');
 *   `prop` &#x20;
 *   `elementSize` **[string][5]?** x, y, width or height of the given element.
 
-Returns **([Promise][9]<DOMRect> | [Promise][9]<[number][12]>)** Element bounding rectangle
+Returns **([Promise][8]<BoundingRect> | [Promise][8]<[number][11]>)** Element bounding rectangle
 
 **Detox**
 
@@ -1264,7 +1262,7 @@ let postHTML = await I.grabHTMLFrom('#post');
 *   `locator` &#x20;
 *   `element` **([string][5] | [object][6])** located by CSS|XPath|strict locator.
 
-Returns **[Promise][9]<[string][5]>** HTML code for an element
+Returns **[Promise][8]<[string][5]>** HTML code for an element
 
 **Detox**
 
@@ -1290,7 +1288,7 @@ let postHTMLs = await I.grabHTMLFromAll('.post');
 *   `locator` &#x20;
 *   `element` **([string][5] | [object][6])** located by CSS|XPath|strict locator.
 
-Returns **[Promise][9]<[Array][16]<[string][5]>>** HTML code for an element
+Returns **[Promise][8]<[Array][14]<[string][5]>>** HTML code for an element
 
 **Detox**
 
@@ -1313,7 +1311,7 @@ properties to the response object to allow easier assertions.
 let con = await I.grabNetworkConnection();
 ```
 
-Returns **[Promise][9]<{}>** Appium: support only Android
+Returns **[Promise][8]<{}>** Appium: support only Android
 
 **Detox**
 
@@ -1335,7 +1333,7 @@ Resumes test execution, so **should be used inside async function with `await`**
 let tabs = await I.grabNumberOfOpenTabs();
 ```
 
-Returns **[Promise][9]<[number][12]>** number of open tabs
+Returns **[Promise][8]<[number][11]>** number of open tabs
 
 **Detox**
 
@@ -1360,7 +1358,7 @@ let numOfElements = await I.grabNumberOfVisibleElements('p');
 **Parameters**
 *   `locator` **([string][5] | [object][6])** located by CSS|XPath|strict locator.
 
-Returns **[Promise][9]<[number][12]>** number of visible elements
+Returns **[Promise][8]<[number][11]>** number of visible elements
 
 **Detox**
 
@@ -1381,7 +1379,7 @@ Get current orientation.
 let orientation = await I.grabOrientation();
 ```
 
-Returns **[Promise][9]<[string][5]>** Appium: support Android and iOS
+Returns **[Promise][8]<[string][5]>** Appium: support Android and iOS
 
 **Detox**
 
@@ -1403,7 +1401,7 @@ Resumes test execution, so **should be used inside an async function with `await
 let { x, y } = await I.grabPageScrollPosition();
 ```
 
-Returns **[Promise][9]<PageScrollPosition>** scroll position
+Returns **[Promise][8]<PageScrollPosition>** scroll position
 
 **Detox**
 
@@ -1443,7 +1441,7 @@ Get all the currently specified settings.
 let settings = await I.grabSettings();
 ```
 
-Returns **[Promise][9]<[string][5]>** Appium: support Android and iOS
+Returns **[Promise][8]<[string][5]>** Appium: support Android and iOS
 
 **Detox**
 
@@ -1465,7 +1463,7 @@ Resumes test execution, so **should be used inside async function with `await`**
 let pageSource = await I.grabSource();
 ```
 
-Returns **[Promise][9]<[string][5]>** source code
+Returns **[Promise][8]<[string][5]>** source code
 
 **Detox**
 
@@ -1492,7 +1490,7 @@ If multiple elements found returns first element.
 **Parameters**
 *   `locator` **([string][5] | [object][6])** element located by CSS|XPath|strict locator.
 
-Returns **[Promise][9]<[string][5]>** attribute value
+Returns **[Promise][8]<[string][5]>** attribute value
 
 **Detox**
 
@@ -1517,7 +1515,7 @@ let pins = await I.grabTextFromAll('#pin li');
 **Parameters**
 *   `locator` **([string][5] | [object][6])** element located by CSS|XPath|strict locator.
 
-Returns **[Promise][9]<[Array][16]<[string][5]>>** attribute value
+Returns **[Promise][8]<[Array][14]<[string][5]>>** attribute value
 
 **Detox**
 
@@ -1543,7 +1541,7 @@ let email = await I.grabValueFrom('input[name=email]');
 **Parameters**
 *   `locator` **([string][5] | [object][6])** field located by label|name|CSS|XPath|strict locator.
 
-Returns **[Promise][9]<[string][5]>** attribute value
+Returns **[Promise][8]<[string][5]>** attribute value
 
 **Detox**
 
@@ -1568,7 +1566,7 @@ let inputs = await I.grabValueFromAll('//form/input');
 **Parameters**
 *   `locator` **([string][5] | [object][6])** field located by label|name|CSS|XPath|strict locator.
 
-Returns **[Promise][9]<[Array][16]<[string][5]>>** attribute value
+Returns **[Promise][8]<[Array][14]<[string][5]>>** attribute value
 
 **Detox**
 
@@ -1593,7 +1591,7 @@ const webElement = await I.grabWebElement('#button');
 **Parameters**
 *   `locator` **([string][5] | [object][6])** element located by CSS|XPath|strict locator.
 
-Returns **[Promise][9]<CodeceptJS.WebElement>** WebElement of being used Web helper
+Returns **[Promise][8]<CodeceptJS.WebElement>** WebElement of being used Web helper
 
 **Detox**
 
@@ -1618,7 +1616,7 @@ const webElements = await I.grabWebElements('#button');
 **Parameters**
 *   `locator` **([string][5] | [object][6])** element located by CSS|XPath|strict locator.
 
-Returns **[Promise][9]<[Array][16]<CodeceptJS.WebElement>>** WebElements of being used Web helper
+Returns **[Promise][8]<[Array][14]<CodeceptJS.WebElement>>** WebElements of being used Web helper
 
 **Detox**
 
@@ -1664,7 +1662,7 @@ I.installApp('/path/to/file.apk');
 **Parameters**
 *   `path` **[string][5]** path to apk file
 
-Returns **[Promise][9]<void>** Appium: support only Android
+Returns **[Promise][8]<void>** Appium: support only Android
 
 **Detox**
 
@@ -1733,7 +1731,7 @@ The Touch Action API provides the basis of all gestures that can be
 automated in Appium. At its core is the ability to chain together ad hoc
 individual actions, which will then be applied to an element in the
 application on the device.
-[See complete documentation][17]
+[See complete documentation][15]
 
 ```js
 I.makeTouchAction("~buttonStartWebviewCD", 'tap');
@@ -1743,7 +1741,7 @@ I.makeTouchAction("~buttonStartWebviewCD", 'tap');
 *   `locator` &#x20;
 *   `action` &#x20;
 
-Returns **[Promise][9]<void>** Appium: support Android and iOS
+Returns **[Promise][8]<void>** Appium: support Android and iOS
 
 **Detox**
 
@@ -1774,8 +1772,8 @@ I.moveCursorTo('#submit', '.container');
 *   `locator` **([string][5] | [object][6])** located by CSS|XPath|strict locator.
 *   `xOffset` &#x20;
 *   `yOffset` &#x20;
-*   `offsetX` **([number][12] | [string][5] | [object][6])** (optional, `0` by default) X-axis offset or context locator. 
-*   `offsetY` **[number][12]** (optional, `0` by default) Y-axis offset. 
+*   `offsetX` **([number][11] | [string][5] | [object][6])** (optional, `0` by default) X-axis offset or context locator. 
+*   `offsetY` **[number][11]** (optional, `0` by default) Y-axis offset. 
 
 Returns **CodeceptJS.ElementStepPromise** automatically synchronized promise through #recorder
 
@@ -1829,7 +1827,7 @@ Open the notifications panel on the device.
 I.openNotifications();
 ```
 
-Returns **[Promise][9]<void>** Appium: support only Android
+Returns **[Promise][8]<void>** Appium: support only Android
 
 **Detox**
 
@@ -1879,7 +1877,7 @@ I.pullFile('/storage/emulated/0/DCIM/logo.png', output_dir);
 *   `path` **[string][5]**&#x20;
 *   `dest` **[string][5]**&#x20;
 
-Returns **[Promise][9]<[string][5]>** Appium: support Android and iOS
+Returns **[Promise][8]<[string][5]>** Appium: support Android and iOS
 
 **Detox**
 
@@ -1993,7 +1991,7 @@ Perform a rotation gesture centered on the specified element.
 I.rotate(120, 120)
 ```
 
-See corresponding [webdriverio reference][18].
+See corresponding [webdriverio reference][16].
 
 **Parameters**
 *   `x` &#x20;
@@ -2003,7 +2001,7 @@ See corresponding [webdriverio reference][18].
 *   `rotation` &#x20;
 *   `touchCount` &#x20;
 
-Returns **[Promise][9]<void>** Appium: support only iOS
+Returns **[Promise][8]<void>** Appium: support only iOS
 
 **Detox**
 
@@ -2242,7 +2240,7 @@ I.scrollIntoView('#submit', { behavior: "smooth", block: "center", inline: "cent
 
 **Parameters**
 *   `locator` **([string][5] | [object][6])** located by CSS|XPath|strict locator.
-*   `scrollIntoViewOptions` **(ScrollIntoViewOptions | [boolean][10])** either alignToTop=true|false or scrollIntoViewOptions. See [https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollIntoView][19].
+*   `scrollIntoViewOptions` **(ScrollIntoViewOptions | [boolean][9])** either alignToTop=true|false or scrollIntoViewOptions. See [https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollIntoView][17].
 
 Returns **CodeceptJS.StepPromise** automatically synchronized promise through #recorderSupported only for web testing
 
@@ -2355,8 +2353,8 @@ I.scrollTo('#submit', 5, 5);
 
 **Parameters**
 *   `locator` **([string][5] | [object][6])** located by CSS|XPath|strict locator.
-*   `offsetX` **[number][12]** (optional, `0` by default) X-axis offset. 
-*   `offsetY` **[number][12]** (optional, `0` by default) Y-axis offset. 
+*   `offsetX` **[number][11]** (optional, `0` by default) X-axis offset. 
+*   `offsetY` **[number][11]** (optional, `0` by default) Y-axis offset. 
 
 Returns **CodeceptJS.ElementStepPromise** automatically synchronized promise through #recorder
 
@@ -2464,7 +2462,7 @@ I.seeAppIsInstalled("com.example.android.apis");
 **Parameters**
 *   `bundleId` **[string][5]** String  ID of bundled app
 
-Returns **[Promise][9]<void>** Appium: support only Android
+Returns **[Promise][8]<void>** Appium: support only Android
 
 **Detox**
 
@@ -2488,7 +2486,7 @@ I.seeAppIsNotInstalled("com.example.android.apis");
 **Parameters**
 *   `bundleId` **[string][5]** String  ID of bundled app
 
-Returns **[Promise][9]<void>** Appium: support only Android
+Returns **[Promise][8]<void>** Appium: support only Android
 
 **Detox**
 
@@ -2511,7 +2509,7 @@ I.seeAttributesOnElements('//form', { method: "post"});
 
 **Parameters**
 *   `locator` **([string][5] | [object][6])** located by CSS|XPath|strict locator.
-*   `attributes` **[Object][6]<[string][5], any>** attributes and their values to check.
+*   `attributes` **[Object][6]<[string][5], ([string][5] | [number][11])>** attributes and their values to check.
 
 Returns **CodeceptJS.StepPromise** automatically synchronized promise through #recorder
 
@@ -2563,7 +2561,7 @@ I.seeCurrentActivityIs(".HomeScreenActivity")
 **Parameters**
 *   `currentActivity` **[string][5]**&#x20;
 
-Returns **[Promise][9]<void>** Appium: support only Android
+Returns **[Promise][8]<void>** Appium: support only Android
 
 **Detox**
 
@@ -2610,7 +2608,7 @@ Check whether the device is locked.
 I.seeDeviceIsLocked();
 ```
 
-Returns **[Promise][9]<void>** Appium: support only Android
+Returns **[Promise][8]<void>** Appium: support only Android
 
 **Detox**
 
@@ -2631,7 +2629,7 @@ Check whether the device is not locked.
 I.seeDeviceIsUnlocked();
 ```
 
-Returns **[Promise][9]<void>** Appium: support only Android
+Returns **[Promise][8]<void>** Appium: support only Android
 
 **Detox**
 
@@ -2658,7 +2656,7 @@ I.seeElement('#modal', '#container');
 I.seeElement({role: 'dialog'});
 ```
 
-> ℹ️ ARIA role locators (`{role, name}`) match elements the way assistive technology does and survive markup refactors. See [Locators][11].
+> ℹ️ ARIA role locators (`{role, name}`) match elements the way assistive technology does and survive markup refactors. See [Locators][10].
 
 **Parameters**
 *   `locator` **([string][5] | [object][6])** located by CSS|XPath|strict locator.
@@ -2752,8 +2750,8 @@ I.seeFileDownloaded('export.pdf', 10); // wait up to 10 seconds
 ```
 
 **Parameters**
-*   `fileName` **([string][5] | [RegExp][14])?** file name, glob pattern or regular expression. Matches any file when omitted.
-*   `sec` **[number][12]?** seconds to wait for the download to start. Defaults to `waitForTimeout`. 
+*   `fileName` **([string][5] | [RegExp][13])?** file name, glob pattern or regular expression. Matches any file when omitted.
+*   `sec` **[number][11]?** seconds to wait for the download to start. Defaults to `waitForTimeout`. 
 
 Returns **void** automatically synchronized promise through #recorderRequires `bidiProtocol` enabled and a browser that emits BiDi `browsingContext.downloadWillBegin` (verified on Chrome 140; Chrome 131 does not emit it).
 Files are saved by the browser into its own download directory.
@@ -2838,7 +2836,7 @@ I.seeNumberOfElements('#submitBtn', 1);
 
 **Parameters**
 *   `locator` **([string][5] | [object][6])** element located by CSS|XPath|strict locator.
-*   `num` **[number][12]** number of elements.
+*   `num` **[number][11]** number of elements.
 
 Returns **CodeceptJS.StepPromise** automatically synchronized promise through #recorder
 
@@ -2864,7 +2862,7 @@ I.seeNumberOfVisibleElements('.buttons', 3);
 
 **Parameters**
 *   `locator` **([string][5] | [object][6])** element located by CSS|XPath|strict locator.
-*   `num` **[number][12]** number of elements.
+*   `num` **[number][11]** number of elements.
 
 Returns **CodeceptJS.StepPromise** automatically synchronized promise through #recorder
 
@@ -2891,7 +2889,7 @@ I.seeOrientationIs('LANDSCAPE')
 **Parameters**
 *   `orientation` **(`"LANDSCAPE"` | `"PORTRAIT"`)** LANDSCAPE or PORTRAITAppium: support Android and iOS
 
-Returns **[Promise][9]<void>**&#x20;
+Returns **[Promise][8]<void>**&#x20;
 
 **Detox**
 
@@ -2956,7 +2954,7 @@ I.selectOption('Which OS do you use?', ['Android', 'iOS']);
 
 **Parameters**
 *   `select` **([string][5] | [object][6])** field located by label|name|CSS|XPath|strict locator.
-*   `option` **([string][5] | [Array][16]<[string][5]>)** visible text or value of option.
+*   `option` **([string][5] | ReadonlyArray<[string][5]>)** visible text or value of option.
 *   `context` **([string][5]? | [object][6])** (optional, `null` by default) element located by CSS | XPath | strict locator. 
 
 Returns **CodeceptJS.ElementStepPromise** automatically synchronized promise through #recorderSupported only for web testing
@@ -2975,16 +2973,16 @@ _Not available in this helper._
 **Appium**
 
 Send a key event to the device.
-List of keys: [https://developer.android.com/reference/android/view/KeyEvent.html][20]
+List of keys: [https://developer.android.com/reference/android/view/KeyEvent.html][18]
 
 ```js
 I.sendDeviceKeyEvent(3);
 ```
 
 **Parameters**
-*   `keyValue` **[number][12]** Device specific key value
+*   `keyValue` **[number][11]** Device specific key value
 
-Returns **[Promise][9]<void>** Appium: support only Android
+Returns **[Promise][8]<void>** Appium: support only Android
 
 **Detox**
 
@@ -3001,13 +2999,13 @@ _Not available in this helper._
 
 Set immediate value in app.
 
-See corresponding [webdriverio reference][21].
+See corresponding [webdriverio reference][19].
 
 **Parameters**
 *   `id` &#x20;
 *   `value` &#x20;
 
-Returns **[Promise][9]<void>** Appium: support only iOS
+Returns **[Promise][8]<void>** Appium: support only iOS
 
 **Detox**
 
@@ -3055,14 +3053,14 @@ I.setNetworkConnection(4) // airplane mode off, wifi off, data on
 I.setNetworkConnection(6) // airplane mode off, wifi on, data on
 ```
 
-See corresponding [webdriverio reference][22].
+See corresponding [webdriverio reference][20].
 
 Appium: support only Android
 
 **Parameters**
-*   `value` **[number][12]** The network connection mode bitmask
+*   `value` **[number][11]** The network connection mode bitmask
 
-Returns **[Promise][9]<[number][12]>**&#x20;
+Returns **[Promise][8]<[number][11]>**&#x20;
 
 **Detox**
 
@@ -3147,7 +3145,7 @@ Perform a shake action on the device.
 I.shakeDevice();
 ```
 
-Returns **[Promise][9]<void>** Appium: support only iOS
+Returns **[Promise][8]<void>** Appium: support only iOS
 
 **Detox**
 
@@ -3177,7 +3175,7 @@ I.touchId(false); // simulates invalid fingerprint
 **Parameters**
 *   `match` &#x20;
 
-Returns **[Promise][9]<void>** Appium: support only iOS
+Returns **[Promise][8]<void>** Appium: support only iOS
 TODO: not tested
 
 **Detox**
@@ -3205,7 +3203,7 @@ Appium: support only Android
 *   `appPackage` **[string][5]**&#x20;
 *   `appActivity` **[string][5]**&#x20;
 
-Returns **[Promise][9]<void>**&#x20;
+Returns **[Promise][8]<void>**&#x20;
 
 **Detox**
 
@@ -3227,15 +3225,15 @@ let locator = "#io.selendroid.testapp:id/LinearLayout1";
 I.swipe(locator, 800, 1200, 1000);
 ```
 
-[See complete reference][23]
+[See complete reference][21]
 
 **Parameters**
 *   `locator` **([string][5] | [object][6])**&#x20;
-*   `xoffset` **[number][12]**&#x20;
-*   `yoffset` **[number][12]**&#x20;
-*   `speed` **[number][12]** (optional), 1000 by default 
+*   `xoffset` **[number][11]**&#x20;
+*   `yoffset` **[number][11]**&#x20;
+*   `speed` **[number][11]** (optional), 1000 by default 
 
-Returns **[Promise][9]<void>** Appium: support Android and iOS
+Returns **[Promise][8]<void>** Appium: support Android and iOS
 
 **Detox**
 
@@ -3261,10 +3259,10 @@ I.swipeDown(locator, 1200, 1000); // set offset and speed
 
 **Parameters**
 *   `locator` **([string][5] | [object][6])**&#x20;
-*   `yoffset` **[number][12]?** (optional) 
-*   `speed` **[number][12]** (optional), 1000 by default 
+*   `yoffset` **[number][11]?** (optional) 
+*   `speed` **[number][11]** (optional), 1000 by default 
 
-Returns **[Promise][9]<void>** Appium: support Android and iOS
+Returns **[Promise][8]<void>** Appium: support Android and iOS
 
 **Detox**
 
@@ -3299,10 +3297,10 @@ I.swipeLeft(locator, 1200, 1000); // set offset and speed
 
 **Parameters**
 *   `locator` **([string][5] | [object][6])**&#x20;
-*   `xoffset` **[number][12]?** (optional) 
-*   `speed` **[number][12]** (optional), 1000 by default 
+*   `xoffset` **[number][11]?** (optional) 
+*   `speed` **[number][11]** (optional), 1000 by default 
 
-Returns **[Promise][9]<void>** Appium: support Android and iOS
+Returns **[Promise][8]<void>** Appium: support Android and iOS
 
 **Detox**
 
@@ -3337,10 +3335,10 @@ I.swipeRight(locator, 1200, 1000); // set offset and speed
 
 **Parameters**
 *   `locator` **([string][5] | [object][6])**&#x20;
-*   `xoffset` **[number][12]?** (optional) 
-*   `speed` **[number][12]** (optional), 1000 by default 
+*   `xoffset` **[number][11]?** (optional) 
+*   `speed` **[number][11]** (optional), 1000 by default 
 
-Returns **[Promise][9]<void>** Appium: support Android and iOS
+Returns **[Promise][8]<void>** Appium: support Android and iOS
 
 **Detox**
 
@@ -3380,11 +3378,11 @@ I.swipeTo(
 *   `searchableLocator` **[string][5]**&#x20;
 *   `scrollLocator` **[string][5]**&#x20;
 *   `direction` **[string][5]**&#x20;
-*   `timeout` **[number][12]**&#x20;
-*   `offset` **[number][12]**&#x20;
-*   `speed` **[number][12]**&#x20;
+*   `timeout` **[number][11]**&#x20;
+*   `offset` **[number][11]**&#x20;
+*   `speed` **[number][11]**&#x20;
 
-Returns **[Promise][9]<void>** Appium: support Android and iOS
+Returns **[Promise][8]<void>** Appium: support Android and iOS
 
 **Detox**
 
@@ -3410,10 +3408,10 @@ I.swipeUp(locator, 1200, 1000); // set offset and speed
 
 **Parameters**
 *   `locator` **([string][5] | [object][6])**&#x20;
-*   `yoffset` **[number][12]?** (optional) 
-*   `speed` **[number][12]** (optional), 1000 by default 
+*   `yoffset` **[number][11]?** (optional) 
+*   `speed` **[number][11]** (optional), 1000 by default 
 
-Returns **[Promise][9]<void>** Appium: support Android and iOS
+Returns **[Promise][8]<void>** Appium: support Android and iOS
 
 **Detox**
 
@@ -3493,7 +3491,7 @@ I.switchToNative('SOME_OTHER_CONTEXT');
 **Parameters**
 *   `context` **any?**  
 
-Returns **[Promise][9]<void>**&#x20;
+Returns **[Promise][8]<void>**&#x20;
 
 **Detox**
 
@@ -3522,7 +3520,7 @@ I.switchToWeb('WEBVIEW_io.selendroid.testapp');
 **Parameters**
 *   `context` **[string][5]?**&#x20;
 
-Returns **[Promise][9]<void>**&#x20;
+Returns **[Promise][8]<void>**&#x20;
 
 **Detox**
 
@@ -3576,7 +3574,7 @@ Shortcut for `makeTouchAction`
 **Parameters**
 *   `locator` **any**&#x20;
 
-Returns **[Promise][9]<void>**&#x20;
+Returns **[Promise][8]<void>**&#x20;
 
 **Detox**
 
@@ -3686,7 +3684,7 @@ I.touchPerform([{
 Appium: support Android and iOS
 
 **Parameters**
-*   `actions` **[Array][16]** Array of touch actions
+*   `actions` **[Array][14]** Array of touch actions
 
 **Detox**
 
@@ -3703,7 +3701,7 @@ _Not available in this helper._
 
 Types out the given text into an active field.
 To slow down typing use a second parameter, to set interval between key presses.
-*Note:* Should be used when [`fillField`][24] is not an option.
+*Note:* Should be used when [`fillField`][22] is not an option.
 
 ```js
 // passing in a string
@@ -3721,8 +3719,8 @@ I.type(secret('123456'));
 
 **Parameters**
 *   `keys` &#x20;
-*   `delay` **[number][12]?** (optional) delay in ms between key presses 
-*   `key` **([string][5] | [Array][16]<[string][5]>)** or array of keys to type.
+*   `delay` **[number][11]?** (optional) delay in ms between key presses 
+*   `key` **([string][5] | [Array][14]<[string][5]>)** or array of keys to type.
 
 Returns **CodeceptJS.StepPromise** automatically synchronized promise through #recorder
 
@@ -3770,12 +3768,12 @@ _Not available in this helper._
 
 **Appium**
 
-Use [webdriverio][25] API inside a test.
+Use [webdriverio][23] API inside a test.
 
 First argument is a description of an action.
 Second argument is async function that gets this helper as parameter.
 
-{ [`browser`][25]) } object from WebDriver API is available.
+{ [`browser`][23]) } object from WebDriver API is available.
 
 ```js
 I.useWebDriverTo('open multiple windows', async ({ browser }) {
@@ -3786,7 +3784,7 @@ I.useWebDriverTo('open multiple windows', async ({ browser }) {
 
 **Parameters**
 *   `description` **[string][5]** used to show in logs.
-*   `fn` **[function][26]** async functuion that executed with WebDriver helper as argument
+*   `fn` **[function][24]** async functuion that executed with WebDriver helper as argument
 
 **Detox**
 
@@ -3833,7 +3831,7 @@ I.waitForElement('.btn.continue', 5); // wait for 5 secs
 
 **Parameters**
 *   `locator` **([string][5] | [object][6])** element located by CSS|XPath|strict locator.
-*   `sec` **[number][12]?** (optional, `1` by default) time in seconds to wait 
+*   `sec` **[number][11]?** (optional, `1` by default) time in seconds to wait 
 
 Returns **CodeceptJS.StepPromise** automatically synchronized promise through #recorder
 
@@ -3890,7 +3888,7 @@ I.waitForInvisible('#popup');
 
 **Parameters**
 *   `locator` **([string][5] | [object][6])** element located by CSS|XPath|strict locator.
-*   `sec` **[number][12]** (optional, `1` by default) time in seconds to wait 
+*   `sec` **[number][11]** (optional, `1` by default) time in seconds to wait 
 
 Returns **CodeceptJS.StepPromise** automatically synchronized promise through #recorder
 
@@ -3918,7 +3916,7 @@ I.waitForText('Thank you, form has been submitted', 5, '#modal');
 
 **Parameters**
 *   `text` **[string][5]** to wait for.
-*   `sec` **[number][12]** (optional, `1` by default) time in seconds to wait 
+*   `sec` **[number][11]** (optional, `1` by default) time in seconds to wait 
 *   `context` **([string][5] | [object][6])?** (optional) element located by CSS|XPath|strict locator. 
 
 Returns **CodeceptJS.StepPromise** automatically synchronized promise through #recorder
@@ -3945,7 +3943,7 @@ I.waitForVisible('#popup');
 
 **Parameters**
 *   `locator` **([string][5] | [object][6])** element located by CSS|XPath|strict locator.
-*   `sec` **[number][12]** (optional, `1` by default) time in seconds to wait 
+*   `sec` **[number][11]** (optional, `1` by default) time in seconds to wait 
 
 Returns **CodeceptJS.StepPromise** automatically synchronized promise through #recorder
 
